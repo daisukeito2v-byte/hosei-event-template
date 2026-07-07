@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Post Template — Hosei Global Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0A66C2;
+  --blue-bg:#E8F3FC;
+  --blue-text:#0A66C2;
+  --green:#057642;
+  --navy:#0D1B2A;
+  --surface:#F5F7F9;
+  --card:#FFFFFF;
+  --border:#E0E0E0;
+  --text:#1A1A1A;
+  --muted:#666;
+  --radius:8px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --surface:#0D1B2A;
+    --card:#161E2C;
+    --border:rgba(255,255,255,0.1);
+    --text:#F0F0F0;
+    --muted:#999;
+    --blue-bg:rgba(10,102,194,0.18);
+  }
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--surface);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:24px 16px 48px;
+}
+.container{
+  width:100%;
+  max-width:480px;
+}
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:24px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.in-logo{
+  width:40px;height:40px;border-radius:8px;
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.header-text h1{
+  font-size:15px;font-weight:600;color:var(--text);line-height:1.3;
+}
+.header-text p{
+  font-size:12px;color:var(--muted);margin-top:2px;
+}
+.event-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--blue-bg);
+  border:1px solid rgba(10,102,194,0.25);
+  border-radius:20px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:var(--blue-text);
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:12px;
+}
+.section-label{
+  font-size:10px;font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.12em;
+  margin-bottom:14px;
+}
+.field{margin-bottom:12px;}
+.field:last-child{margin-bottom:0;}
+.field label{
+  font-size:12px;color:var(--muted);
+  display:block;margin-bottom:5px;font-weight:500;
+}
+.field input{
+  width:100%;
+  font-size:13px;
+  font-family:'Inter',sans-serif;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.15s;
+}
+.field input:focus{border-color:var(--blue);}
+.field input::placeholder{color:var(--muted);}
+.preview-box{
+  font-size:13px;color:var(--text);
+  line-height:1.85;white-space:pre-wrap;
+  word-break:break-word;
+}
+.preview-box .highlight{color:var(--blue);font-weight:600;}
+.btn-row{
+  display:flex;gap:8px;margin-bottom:12px;
+}
+.btn-copy{
+  flex:1;font-size:13px;font-weight:600;
+  padding:12px;border-radius:var(--radius);
+  cursor:pointer;background:var(--blue);
+  color:#fff;border:none;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background 0.2s,transform 0.1s;
+  font-family:'Inter',sans-serif;
+}
+.btn-copy:hover{background:#0858a8;}
+.btn-copy:active{transform:scale(0.98);}
+.btn-copy.copied{background:var(--green);}
+.btn-reset{
+  font-size:13px;padding:12px 16px;
+  border-radius:var(--radius);cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);font-family:'Inter',sans-serif;
+  transition:background 0.15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.btn-reset:hover{background:var(--border);}
+.tags-row{
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.tag{
+  font-size:11px;font-weight:500;
+  background:var(--blue-bg);color:var(--blue-text);
+  padding:4px 12px;border-radius:20px;
+  border:1px solid rgba(10,102,194,0.2);
+}
+.speaker-list{display:flex;flex-direction:column;gap:8px;}
+.speaker{display:flex;align-items:center;gap:10px;}
+.speaker-av{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--blue-bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:var(--blue-text);
+  flex-shrink:0;
+}
+.speaker-name{font-size:13px;font-weight:500;color:var(--text);}
+.speaker-role{font-size:11px;color:var(--muted);margin-left:auto;}
+.footer{
+  text-align:center;
+  font-size:11px;color:var(--muted);
+  margin-top:20px;
+  line-height:1.6;
+}
+svg.icon{
+  width:15px;height:15px;
+  vertical-align:-2px;
+  fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="in-logo">in</div>
+    <div class="header-text">
+      <h1>LinkedIn Post Template</h1>
+      <p>Global Cross-Cultural Exchange Event</p>
+    </div>
+  </div>
+
+  <div class="event-badge">July 7 · Hosei University · Ichigaya</div>
+
+  <div class="section">
+    <div class="section-label">Fill in the blanks</div>
+    <div class="field">
+      <label>Quote that stayed with you</label>
+      <input id="quote-input" type="text" placeholder="e.g. Regeneration starts with people" oninput="updatePreview()">
+    </div>
+    <div class="field">
+      <label>One thing you're taking into action</label>
+      <input id="action-input" type="text" placeholder="e.g. I'll update my LinkedIn About tonight" oninput="updatePreview()">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Your post preview</div>
+    <div class="preview-box" id="post-preview"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-copy" id="copy-btn" onclick="copyPost()">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy post
+    </button>
+    <button class="btn-reset" onclick="resetForm()">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+    </button>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Hashtags</div>
+    <div class="tags-row">
+      <span class="tag">#RegenerativeLeadership</span>
+      <span class="tag">#GlobalCareerMindset</span>
+      <span class="tag">#HoseiUniversity</span>
+      <span class="tag">#GIS</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Tag the speakers</div>
+    <div class="speaker-list">
+      <div class="speaker">
+        <div class="speaker-av">CS</div>
+        <div class="speaker-name">Christian Sarkar</div>
+        <div class="speaker-role">@christiansarkar</div>
+      </div>
+      <div class="speaker">
+        <div class="speaker-av">US</div>
+        <div class="speaker-name">Uta Shimada</div>
+        <div class="speaker-role">Fujitsu CHRO</div>
+      </div>
+      <div class="speaker">
+        <div class="speaker-av">DK</div>
+        <div class="speaker-name">Dr. Diana Khor</div>
+        <div class="speaker-role">Hosei President</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Organized by Hosei University International Office<br>
+    Global Education Center
+  </div>
+
+</div>
+
+<script>
+const BASE = `【Attended the Global Cross-Cultural Exchange Event】
+
+July 7th, Hosei University, Ichigaya Campus.
+Global Career Mindset & Regenerative Leadership.
+
+Leaders from Fujitsu, Stanford, and UC Berkeley.
+One night. Honest conversations.
+
+One line that stayed with me:
+"[QUOTE]"
+
+[ACTION]
+
+@HoseiUniversity @DianaKhor @ChristianSarkar @UtaShimada
+
+#RegenerativeLeadership #GlobalCareerMindset
+#HoseiUniversity #GIS`;
+
+function updatePreview() {
+  const quote = document.getElementById('quote-input').value.trim();
+  const action = document.getElementById('action-input').value.trim();
+  let text = BASE;
+  text = text.replace('[QUOTE]', quote || 'your quote here');
+  text = text.replace('[ACTION]', action || 'one thing you\'re taking into action');
+  document.getElementById('post-preview').textContent = text;
+}
+
+function copyPost() {
+  const text = document.getElementById('post-preview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy post';
+    }, 2000);
+  });
+}
+
+function resetForm() {
+  document.getElementById('quote-input').value = '';
+  document.getElementById('action-input').value = '';
+  updatePreview();
+}
+
+updatePreview();
+</script>
+</body>
+</html>
